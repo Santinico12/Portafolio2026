@@ -1,0 +1,164 @@
+.about {
+  background: var(--color-bg-alt);
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+/* Left: Text */
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.aboutParagraph {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.aboutParagraph:first-child {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+/* Tags */
+.aboutTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.aboutTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.4rem 1rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  background: rgba(196, 101, 42, 0.08);
+  border: 1px solid rgba(196, 101, 42, 0.15);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+}
+
+.aboutTag:hover {
+  background: rgba(196, 101, 42, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Right: Visual */
+.aboutVisual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Abstract shape */
+.aboutGraphic {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-bg) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aboutGraphicInner {
+  width: 80%;
+  height: 80%;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.aboutGraphicCode {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+  line-height: 2;
+  padding: var(--space-lg);
+}
+
+.aboutGraphicCode .keyword {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.aboutGraphicCode .string {
+  color: var(--color-accent);
+}
+
+/* Highlights */
+.aboutHighlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.highlight {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlightValue {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.highlightLabel {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .aboutVisual {
+    order: -1;
+  }
+
+  .aboutGraphic {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutHighlights {
+    grid-template-columns: 1fr;
+  }
+}

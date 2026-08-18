@@ -1,0 +1,190 @@
+.technologies {
+  background: var(--color-bg-alt);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.6rem 1.25rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.tab:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.tab.active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: rgba(196, 101, 42, 0.06);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+}
+
+/* Tech Grid */
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-3xl);
+}
+
+.techCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: all var(--transition-base);
+  text-align: center;
+  cursor: default;
+}
+
+.techCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.techCardIcon {
+  font-size: 2rem;
+  line-height: 1;
+  transition: transform var(--transition-base);
+}
+
+.techCard:hover .techCardIcon {
+  transform: scale(1.15);
+}
+
+.techCardName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.techCardLevel {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: 0.15rem 0.5rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-full);
+}
+
+.techCardLevel[data-level="Avanzado"] {
+  background: rgba(196, 101, 42, 0.1);
+  color: var(--color-primary);
+}
+
+.techCardLevel[data-level="Intermedio"] {
+  background: rgba(232, 149, 106, 0.15);
+  color: var(--color-accent);
+}
+
+/* Skills Section */
+.skillsHeader {
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+}
+
+.skillsTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.skillsSubtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+.skillCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: all var(--transition-base);
+}
+
+.skillCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-border);
+}
+
+.skillCardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(196, 101, 42, 0.08);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.skillCardName {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.skillCardCategory {
+  font-size: var(--text-xs);
+  color: var(--color-text-light);
+  text-transform: capitalize;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .techGrid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    gap: var(--space-xs);
+  }
+
+  .tab {
+    padding: 0.5rem 1rem;
+    font-size: var(--text-xs);
+  }
+}
